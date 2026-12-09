@@ -80,7 +80,7 @@ To keep these results in proper context:
 
 ## Roadmap
 
-* [ ] Verify negative/flipped-sign dense layouts under matched conditions.
+* [ ] Verify negative/flipped-sign dense layouts under matched conditions(current test is inaccurate)
 
 ## License
 
