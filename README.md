@@ -1,119 +1,82 @@
-# STO — Synthetic Thinking Organoid
+# STO_tree (3D Dendritic Continual-Learning Neuron)
 
-**MOST RECENT VERSION: BTHN_y7**
+> **Status: Active Development (Early Research Prototype)**  
+> This repository documents an experimental, single-neuron architecture built from scratch in pure NumPy. APIs, update rules, and benchmarks are actively evolving and have not yet been scaled to multi-neuron networks or standard ML benchmarks.
 
-A single artificial neuron with a **growing dendritic tree**, built from scratch in NumPy without backpropagation.
+## Overview
 
-The goal of the project is **memory**: a neuron that can learn a new task without overwriting an old one (no "catastrophic forgetting"). Most design choices take their cue from how real dendrites work.
+`STO_tree` is a backpropagation-free, single-neuron model inspired by biological dendritic trees. Instead of a flat weight vector, a single neuron maintains a dynamic branching tree embedded in 3D space. Inputs are anchored to 3D spatial coordinates, and branches read from nearby sources using distance-based receptive fields.
 
-> Status: research prototype, single neuron.
-
----
-
-**IMPORTANT**
-
-Current research suggests that the STO takes mostly advantage of the given benchmark,
-
-if memory and how memory actually improves remains to be tested, future results will be shared.
-
-## Headline results
-
-**1. Less forgetting than a backprop network**
-
-Two tasks are learned one after the other (A, then B). Afterwards, both are tested again.
-The score is `(error on B + error on A after learning B) / 2`. Lower is better.
-
-Measured over **10 random task pairs × 5 seeds each**, against a 2-layer MLP trained with backpropagation:
-
-| baseline (MLP) | median: tree forgets less by | worst pair |
-|---|---|---|
-| 2 or 4 hidden units, learning rate 0.1 | **≈ 5.7×** | ≈ 0.74× |
-
-Tuning the MLP's size or learning rate made no difference. It forgets about the same at every setting.
-
-**2. A single neuron solves XOR** (100 seeds, 2000 epochs)
-
-| model | weights | XOR solved |
-|---|---|---|
-| **STO tree, growth off** | **4** | **98 / 100** |
-| STO tree, growth on | ~8 (median) | 100 / 100 |
-| MLP, 2 hidden, best learning rate | 9 | 79 / 100 |
-| MLP, 4 hidden, best learning rate | 17 | 99 / 100 |
-
-A flat single neuron can't solve XOR at all (0/100). The branched neuron matches a 17-weight backprop network with 4 weights.
+The current prototype investigates whether **spatial specialization**, **lateral shunting inhibition**, **local synaptic consolidation**, and **structural branching** allow a single neuron to learn non-linear functions (XOR) and retain sequential tasks without replay or backpropagation.
 
 ---
 
-## How the neuron works
+## Architecture & Learning Mechanisms
 
-### Structure
-- The neuron owns a **bias** and decides whether to fire. Its **branches** own the weights.
-- Inputs arrive at the **tips** of the dendritic tree and flow inward to the roots (like real dendrites).
-- **Tips** respond with `exit = tanh(weight × entry)`.
-- **Parent branches** average their children's exits and respond with a **bump**:
-  `u = weight × entry`, `exit = u · exp(0.5 − 0.5·u²)`.
-  The bump rises, peaks at `u = 1` and then falls again. Human cortical dendrites show the same kind of response, which lets a single neuron compute XOR (Gidon et al., *Science* 2020).
-- The neuron sums its roots plus the bias (`activation`) and fires `y = s · tanh(activation)`, where `s` is its polarity (+1 or −1, see below).
+All components are implemented in `STO_tree` (NumPy only):
 
-### What each branch remembers
-Each branch keeps a small local record: `entry`, `exit`, `gain` (how much it changed the signal), `involvement` (its share of the tree's structure, set at creation: root 1, two children ½ each, and so on), a running `activity` average and a running `avg_blame` average.
-
-### Learning rule (no backprop)
-1. The neuron computes its blame: `blame = (t − y) / gain`.
-2. The blame is shared between the roots and the bias.
-3. Each branch's blame = `share × involvement × reach`, where **reach** is the product of the gains of all branches above it, i.e. how strongly its signal currently gets through.
-4. Weight update: `weight += lr × blame × sign(entry)`. The blame sets **how much**, and the input's sign sets **which way**. Nothing is divided by the input, so small inputs can't make it explode.
-
-**Centered gain:** for bump branches, gain is measured relative to the peak: `gain = (exit − 1) / (entry − 1/weight)`. Left of the peak it's positive, right of it negative, so blame flows the right way on both sides of the bump. For tanh branches the center is 0, so this is the ordinary `exit / entry`.
-
-### Self-regulation
-- **Homeostasis:** if the whole neuron goes silent (running average of its root output < 0.1), all branches are woken up at once. This fixed the "dead neuron" runs (XOR went from 95/100 to 100/100).
-- **Growth:** a tip that keeps getting heavily blamed (`avg_blame > 0.015`) sprouts two children. At most one sprout per ~400 steps (a recovery period), and at most 15 branches.
-- **Polarity with a critical period:** the neuron decides whether it is "normal" (+1) or "flipping" (−1) from the running average of `target × root output`. Once its error falls below 0.15, it keeps deciding for 300 more steps, then **locks for life**. This mirrors Dale's principle: a real neuron's excitatory or inhibitory identity is fixed after development.
+* **3D Spatial Receptive Fields:** Input channels are placed at 3D coordinates (`sources`). Each leaf branch computes a cached exponential distance kernel (`exp(-dist / decay)`, normalized) to read a weighted combination of nearby inputs.
+* **Max-Relative Shunting Inhibition:** Before firing, each leaf's input is scaled by `(|entry| / max_entry)^shunt` (default `shunt = 2`). Strongly driven pathways pass near full strength while weaker background channels are suppressed.
+* **Dendritic Nonlinearities:** Leaf nodes apply `tanh(w * entry)`. Internal parent nodes average their children's outputs and apply a non-monotonic bump activation, `u * exp(0.5 - 0.5 * u^2)`, allowing a single neuron to separate non-linearly separable inputs like XOR.
+* **Local Top-Down Credit Assignment (No Backprop):** Soma error is converted to a top-down signal using secant-slope gain approximations (`exit / entry` on tips, secant from peak on parent bumps) and split across branches by depth (`involvement`).
+* **Blame-Work Stiffness Consolidation:** Each branch accumulates local work (`|blame * Δw|`) while learning. Only when both the running error and current-step error drop below `0.15` is accumulated work transferred into permanent stiffness (`stiff`), damping future updates by `1 / (1 + k * stiff)`.
+* **Soma Bias & Polarity Locking:** Shared soma bias (`b`) and output polarity (`s ∈ {-1, +1}`) lock 300 steps after the initial task settles (`err_avg < 0.15` or step `8000`), preventing new tasks from shifting the shared baseline.
+* **Dynamic Structural Growth:** Leaf branches experiencing sustained active blame (`avg_blame > 0.015`, gated by `|entry| > 0.05`) sprout two child branches perturbed in 3D space (`N(0, 0.1)`), capped at 15 branches with a cooldown period.
 
 ---
 
-## What each mechanism contributed
+## Current Benchmarks
 
-| mechanism | effect |
-|---|---|
-| bump parents + centered gain | XOR: 0 → ~100 / 100 |
-| homeostasis (wake all branches together) | removed dead-neuron failures |
-| growth (sprouting) | memory ratio 2.8× → ~10× on the first test pair |
-| polarity + critical period | median memory ratio over random pairs 4.6× → 5.7× |
+All continual-learning evaluations train sequentially on **Task A** (30 epochs × 400 samples) followed by **Task B** (30 epochs × 400 samples), with no replay of Task A during Task B. Errors are reported as Mean Absolute Error (MAE) on 100 held-out test samples per task:
+* **A:** Task A MAE immediately after training Task A
+* **B:** Task B MAE immediately after training Task B
+* **AA:** Task A MAE re-evaluated *after* training Task B (retention)
 
-## Known limitations
+### 1. Dense Overlapping 2-Task Benchmark (10 Target Pairs × 20 Seeds)
 
-- **Polarity is a guess.** During task A the neuron can't know which sign task B will need. When both tasks have targets of the same sign, the guess can be wrong (worst case still ≈ 0.74× better than the MLP). Biology solves this with pairs of excitatory and inhibitory neurons, which is the multi-neuron stage.
-- The memory benchmark uses **one input** and **two tasks**. Larger tests (more inputs, more tasks) are next.
-- Inputs are assigned by index for now. Real positions in 3D are next.
+Both input channels remain active (non-zero) on every sample to eliminate free zero-padding isolation:
+* **Task A inputs:** `[weak, strong]` where `weak ~ U(0.08, 0.20)` and `strong ~ U(0.35, 0.60)`
+* **Task B inputs:** `[strong, weak]`
+* **Targets:** 10 random constant-target pairs `(a, b) ∈ [-0.5, 0.5]` with `|a - b| > 0.15`
+* **Metric:** Combined post-training error `(B + AA) / 2` compared against a vanilla 2-layer `tanh` MLP (`hidden = 4`, standard SGD, `lr = 0.1`).
+
+| Metric (MLP Error / `STO_tree` Error) | Result |
+| :--- | :--- |
+| **Pairs won (`ratio > 1.0`)** | **10 / 10** |
+| **Mean improvement ratio** | **6.18x** |
+| **Median improvement ratio** | **6.60x** |
+| **Range (min – max)** | **2.10x – 7.84x** |
+
+### 2. Detailed 10-Seed Comparison (Dense `a = 0.1`, `b = -0.45`) & XOR
+
+| Model | Task A MAE | Task B MAE | Task AA MAE (Retention) | XOR (10 seeds) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`STO_tree` (Grow)** | `0.0371` | `0.0232` | **`0.0478`** | **10 / 10** |
+| **`STO_tree` (Static)** | `0.0371` | `0.0517` | `0.0488` | **10 / 10** |
+| **Vanilla MLP (`h=4`, SGD)** | **`0.0020`** | **`0.0008`** | `0.5458` | **10 / 10** |
+| **Vanilla MLP (`h=2`, SGD)** | `0.0024` | `0.0011` | `0.5481` | 9 / 10 |
+
+* **Effect of growth:** Enabling dynamic branching reduced Task B error by more than half (`0.0517` → `0.0232`) with negligible impact on Task A retention (`0.0488` → `0.0478`).
+* **XOR setup note:** `STO_tree` is initialized with 1 root pre-branched into 2 tips at `[0,0,0]` and `[1,0,0]` (`lr = 1.0`, 2000 epochs); MLP baselines use `lr = 0.05` for 2000 epochs.
 
 ---
 
-## Tests in the notebook
+## Limitations & Known Caveats
 
-| test | what it checks |
-|---|---|
-| sine wave | the learning rule learns and stays stable |
-| XOR (100 seeds) | non-linear computation inside one neuron |
-| memory A → B → A | task A: x in [0.1, 0.5], task B: x in [−0.5, −0.1], each with its own constant target; train A, then B, then retest A |
+To keep these results in proper context:
 
-Baselines: a flat single neuron (`STO`) and a 2-layer MLP trained with backprop (`BENCHMARK`).
+1. **Vanilla SGD baseline only:** `STO_tree` has only been benchmarked against an unregularized SGD MLP. It has **not** yet been compared against established continual-learning methods (e.g., EWC, Synaptic Intelligence, LwF, or experience replay).
+2. **Toy task structure:** Current continual-learning tests use two sequential tasks with **constant scalar targets** (`y = a`, `y = b`). Performance on non-linear target functions (`y = f(x)`), classification datasets, and longer task chains (`A → B → C → ...`) is not yet verified.
+3. **Single-task accuracy trade-off:** The MLP fits individual tasks significantly tighter (`~0.001–0.002` MAE) than `STO_tree` (`~0.02–0.05` MAE). `STO_tree`'s advantage is specifically in sequential retention, not raw single-task precision.
+4. **Shunting relies on relative channel contrast:** Max-relative shunting separates tasks whose active channels differ in relative strength. It will **not** separate tasks that have identical channel ratios at different uniform scales (e.g., `[0.14, 0.14]` vs. `[0.48, 0.48]`).
+5. **Early bias/polarity lock:** Locking `b` and `s` after the first task prevents baseline drift on 2-task benchmarks, but may restrict capacity when scaling to many diverse tasks.
 
-## How to run
+---
 
-Open `BTHN_y7.ipynb` and run all cells. Only NumPy is needed.
-Every test loops over seeds (`np.random.default_rng(seed)`), so the results are reproducible.
+## Roadmap
 
-## References / inspiration
-
-- Gidon et al. (2020), *Dendritic action potentials and computation in human layer 2/3 cortical neurons*, Science: XOR in single human neurons.
-- Cichon & Gan (2015), *Nature*: different tasks are stored on different dendritic branches.
-- Dale's principle: a neuron's excitatory or inhibitory identity is fixed.
-- Turrigiano: homeostatic plasticity / synaptic scaling.
+* [ ] Verify negative/flipped-sign dense layouts under matched conditions.
 
 ## License
 
-Hippocratic License HL3-MIL-SV:
-
-[![Hippocratic License HL3-MIL-SV](https://img.shields.io/static/v1?label=Hippocratic%20License&message=HL3-MIL-SV&labelColor=5e2751&color=bc8c3d)](https://firstdonoharm.dev/version/3/0/mil-sv.html)
+[![License: Hippocratic 3.0](https://img.shields.io/badge/License-Hippocratic_3.0-lightgrey.svg)](https://firstdonoharm.dev)
