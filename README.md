@@ -2,6 +2,11 @@
 
 > **Status: Active Development (Early Research Prototype)**  
 > This repository documents an experimental, single-neuron architecture built from scratch in pure NumPy. APIs, update rules, and benchmarks are actively evolving and have not yet been scaled to multi-neuron networks or standard ML benchmarks.
+> this repository includes multiple files, here is the chronological order:
+  - BTHN_y5
+  - BTHN_y7
+  - BTHN82(current file being in following described)
+
 
 ## Overview
 
