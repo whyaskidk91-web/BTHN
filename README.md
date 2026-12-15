@@ -70,7 +70,8 @@ All sequential tests train task-by-task without replay and report held-out **Mea
 - **Wide-angle 2D surfaces (Test D):** Cosine-similarity k-WTA routing works best when tasks occupy distinct directional regions; on broad 72°-wide 2D surfaces, `STO_organoid` avoids catastrophic forgetting (`0.1482` vs. MLP's `0.3100`) but still has higher fitting error than a flat-mean baseline (`~0.123`).
 - **Prototype status:** Single-output scalar regression tasks in pure NumPy; multi-output classification and deeper multi-layer organoids are future work.
 ## License
-Licensed under the [Hippocratic License Version 3.0](https://www.google.com/search?q=LICENSE). If you build on or get inspired by this architecture, credit is appreciated.
+
+[](https://firstdonoharm.dev/version/3/0/core.html) Licensed under Hippocratic License Version 3.0. If you build on or get inspired by this architecture, credit is appreciated.
 ## MENTION:
 This READ_ME got created with help of ai.
 A fully human made READ_ME will follow in near time.
