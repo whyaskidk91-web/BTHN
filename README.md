@@ -73,3 +73,5 @@ All sequential tests train task-by-task without replay and report held-out **Mea
 Licensed under the [Hippocratic License Version 3.0](https://www.google.com/search?q=LICENSE). If you build on or get inspired by this architecture, credit is appreciated.
 ## MENTION:
 This READ_ME got created with help of ai.
+A fully human made READ_ME will follow in near time.
+This repository is in active development.
