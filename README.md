@@ -21,10 +21,10 @@ Composes a pool of `STO_tree` hidden neurons and an `STO_tree` readout neuron:
 BTHN/
 ├── BTHN96.ipynb               # Current main notebook (STO_tree, STO_organoid, and full benchmark suite)
 ├── archive/                   # Earlier prototypes & development log preserved for reference
-│   ├── BTHN95_2.ipynb         # Full development log & ablations (STO_tree -> STO_organoid v1/v4/v5/v5_2, XOR, 5-seed & signed S-wave tests)
-│   ├── BTHN82.ipynb           # Single-neuron 3D STO_tree dense overlapping continual-learning benchmark
+│   ├── BTHN50_beta.ipynb      # Initial single-neuron STO & early 1D STO_tree prototype
 │   ├── BTHN70_beta.ipynb      # Early STO_tree prototype introducing the 2-layer MLP benchmark & growth/gating
-│   └── BTHN50_beta.ipynb      # Initial single-neuron STO & early 1D STO_tree prototype
+│   ├── BTHN82.ipynb           # Single-neuron 3D STO_tree dense overlapping continual-learning benchmark
+│   └── BTHN95_2.ipynb         # Full development log & ablations (STO_tree -> STO_organoid v1/v4/v5/v5_2, XOR, 5-seed & signed S-wave tests)
 ├── LICENSE                    # Hippocratic License v3.0
 └── README.md
 ```
