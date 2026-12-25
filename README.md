@@ -140,7 +140,7 @@ Executed on Google Colab (execution counts `1–6, 8`, zero errors, zero truncat
 
 ## 4. Real Continual Streams (`BTHN_real_cl_suite.ipynb` Executed + `Split-MNIST`)
 
-All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stored outputs in `BTHN_real_cl_suite.ipynb`** (runtime `227.4s`, **per-seed raw rows printed** alongside `mean±std`).
+All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stored outputs in `BTHN_real_cl_suite.ipynb`** (runtime `227.4s`, **per-seed raw rows printed** alongside `mean±std`). The `BTHN_real_v3` and `uni_slow` rows were subsequently re-run at the full **5 seeds (`0–4`)** in **`BTHN_seed_closure.ipynb`** (executed, per-seed raw rows printed); the overlapping seeds (`0–2`, resp. `0–1` for `uni_slow`) reproduce the `BTHN_real_cl_suite.ipynb` stored outputs **to the digit**, and the tables below report the 5-seed aggregates for those rows.
 
 > **Real-stream disclosures:**
 > - **Full-dataset min-max scaling:** `load_concrete()` and `load_diabetes()` compute min-max bounds over the full dataset (including test rows) prior to the per-task 80/20 split (`rng=42`). Affects all models identically.
@@ -152,13 +152,13 @@ All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stor
 
 | Model | Boundary-Free? | Seeds | Final MAE | Skill | Max Drift | Pool | Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`BTHN_real_v3` `p1.2-bio(R+T)_act`** | Yes | 3 | **`0.2333±0.0086`** | **`-0.0865±0.0445`** | **`0.1619`** | 43.0 | 2.6s |
+| **`BTHN_real_v3` `p1.2-bio(R+T)_act`** | Yes | 5 | **`0.2343±0.0070`** | **`-0.0904±0.0358`** | **`0.1623`** | 43.0 | 2.6s |
 | `Online-EWC-MLP` (`lam=1000`) | **No** | 5 | `0.2379±0.0066` | `-0.1260±0.0318` | `0.2795` | `H=200` | 0.5s |
+| `BTHN_real_v3` `101-bio(R+T)` | Yes | 5 | `0.2393±0.0085` | `-0.1145±0.0374` | `0.1702` | 43.0 | 2.5s |
 | `BTHN_proto_2.0` `p1.2+A_act` | Yes | 5 | `0.2415±0.0043` | `-0.1278±0.0180` | `0.1955` | 36.0 | 3.2s |
 | `SI-MLP` (`c=1.0`) | **No** | 5 | `0.2420±0.0064` | `-0.1452±0.0308` | `0.2902` | `H=200` | 0.5s |
-| `BTHN_real_v3` `101-bio(R+T)` | Yes | 3 | `0.2457±0.0043` | `-0.1440±0.0126` | `0.1890` | 43.0 | 2.5s |
-| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 3 | `0.2467±0.0005` | `-0.1476±0.0034` | `0.1736` | 41.3 | 2.5s |
-| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 2 | `0.2540±0.0005` | `-0.1912±0.0006` | `0.2342` | 48.0 | 5.8s |
+| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 5 | `0.2435±0.0042` | `-0.1347±0.0173` | `0.1761` | 41.3 | 2.5s |
+| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 5 | `0.2516±0.0057` | `-0.1795±0.0251` | `0.2267` | 48.0 | 5.8s |
 | `Online-EWC-MLP` (`lam=100`) | **No** | 5 | `0.2640±0.0049` | `-0.2461±0.0230` | `0.3372` | `H=200` | 0.5s |
 | `DumbCos-Tonic` (`ct=0.90`) | Yes | 5 | `0.2701±0.0000` | `-0.2786±0.0000` | `0.3657` | 16.0 | 0.3s |
 | `Xavier-MLP` (no CL) | Yes | 5 | `0.2841±0.0066` | `-0.3354±0.0309` | `0.3734` | `H=200` | 0.2s |
@@ -172,25 +172,25 @@ All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stor
 | `SI-MLP` (`c=1.0`) | **No** | 5 | `0.2527±0.0015` | `+0.1768±0.0049` | `0.0000` | `H=220` | 0.3s |
 | `Online-EWC-MLP` (`lam=1000`) | **No** | 5 | `0.2717±0.0041` | `+0.1190±0.0131` | `0.0000` | `H=220` | 0.3s |
 | `DumbCos-Tonic` (`ct=0.90`) | Yes | 5 | `0.2764±0.0000` | `+0.0745±0.0000` | `0.0368` | 10.0 | 0.1s |
-| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 3 | `0.2844±0.0077` | `+0.0562±0.0266` | `0.0220` | 21.3 | 1.3s |
-| `BTHN_real_v3` `p1.2-bio(R+T)_act` | Yes | 3 | `0.2863±0.0147` | `+0.0509±0.0519` | `0.0187` | 22.7 | 1.3s |
+| `BTHN_real_v3` `p1.2-bio(R+T)_act` | Yes | 5 | `0.2857±0.0114` | `+0.0519±0.0402` | `0.0145` | 22.7 | 1.3s |
 | `BTHN_proto_2.0` `p1.2+A_act` | Yes | 5 | `0.2883±0.0054` | `+0.0467±0.0186` | `0.0401` | 16.8 | 1.7s |
-| `BTHN_real_v3` `101-bio(R+T)` | Yes | 3 | `0.2888±0.0086` | `+0.0446±0.0325` | `0.0213` | 20.0 | 1.2s |
-| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 2 | `0.2960±0.0126` | `+0.0192±0.0479` | `0.0728` | 48.0 | 3.2s |
+| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 5 | `0.2909±0.0101` | `+0.0351±0.0335` | `0.0206` | 21.3 | 1.3s |
+| `BTHN_real_v3` `101-bio(R+T)` | Yes | 5 | `0.2924±0.0096` | `+0.0322±0.0336` | `0.0251` | 20.0 | 1.2s |
+| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 5 | `0.2939±0.0085` | `+0.0303±0.0327` | `0.0588` | 48.0 | 3.2s |
 
 ### Split-Digits (`1,797×64`, 5 tasks `0v1..8v9`, `ep=10`)
 
 | Model | Boundary-Free? | Seeds | Final MAE | Skill | Max Drift | T0 Acc | Avg Acc | Pool | Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`BTHN_proto_2.0` `p1.2+A_act`** | Yes | 5 | **`0.3657±0.0154`** | **`+0.4782±0.0221`** | `0.3480` | `75.3%` | `85.4%` | 44.6 | 6.2s |
-| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 3 | `0.3835±0.0101` | `+0.4529±0.0144` | `0.1623` | **`85.2%`** | `85.3%` | 64.0 | 6.3s |
-| `BTHN_real_v3` `p1.2-bio(R+T)_act` | Yes | 3 | `0.3860±0.0064` | `+0.4494±0.0092` | `0.1782` | `84.7%` | `85.5%` | 64.0 | 6.1s |
-| `BTHN_real_v3` `101-bio(R+T)` | Yes | 3 | `0.3907±0.0191` | `+0.4427±0.0272` | `0.1511` | `83.8%` | `84.6%` | 64.0 | 5.9s |
+| `BTHN_real_v3` `p1.2-bio(R+T)_prm` | Yes | 5 | `0.3710±0.0175` | `+0.4708±0.0250` | `0.1495` | **`86.7%`** | **`86.1%`** | 64.0 | 6.3s |
+| `BTHN_real_v3` `p1.2-bio(R+T)_act` | Yes | 5 | `0.3791±0.0099` | `+0.4593±0.0141` | `0.1769` | `85.0%` | `85.6%` | 64.0 | 6.1s |
+| `BTHN_real_v3` `101-bio(R+T)` | Yes | 5 | `0.3896±0.0155` | `+0.4443±0.0221` | **`0.1258`** | `83.9%` | `84.5%` | 64.0 | 5.9s |
 | `Online-EWC-MLP` (`lam=1000`) | **No** | 5 | `0.3980±0.0029` | `+0.4321±0.0041` | `0.5851` | `60.0%` | `80.6%` | `H=256` | 1.2s |
-| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 2 | `0.4014±0.0194` | `+0.4273±0.0277` | **`0.1288`** | `81.9%` | **`88.7%`** | 64.0 | 13.5s |
 | `SI-MLP` (`c=1.0`) | **No** | 5 | `0.4112±0.0012` | `+0.4132±0.0018` | `0.6359` | `59.4%` | `80.7%` | `H=256` | 1.3s |
 | `DumbCos-Tonic` (`ct=0.88`) | Yes | 5 | `0.4418±0.0000` | `+0.3698±0.0000` | `0.6187` | `58.3%` | `76.5%` | 2.0 | 0.2s |
 | `Online-EWC-MLP` (`lam=100`) | **No** | 5 | `0.4448±0.0048` | `+0.3652±0.0068` | `0.6902` | `55.6%` | `78.0%` | `H=256` | 1.2s |
+| `uni_slow` (`STO_tree` + `R` + `slow`) | Yes | 5 | `0.4662±0.1446` | `+0.3349±0.2063` | `0.2657` | `68.6%` | `77.4%` | 64.0 | 13.5s |
 | `Xavier-MLP` (no CL) | Yes | 5 | `0.5296±0.0085` | `+0.2441±0.0121` | `0.7592` | `53.1%` | `70.2%` | `H=256` | 0.5s |
 
 ### Split-MNIST (`28×28 = 784`, 5 tasks `0v1..8v9`, `ep=5`, `seeds = [0..4]`, `BTHN_final_bench.ipynb` Cell 7)
@@ -257,7 +257,7 @@ Snapshots `theta_prev` at each `end_task()` and adds `-lam * (theta - theta_prev
 | **Diabetes** (`H=220`) | `0.2495±0.0013` / `+0.1866` / `0.0000` | `0.2604±0.0022` / `+0.1494` / `0.0000` | `0.2869±0.0016` / `+0.0705` / `0.0000` |
 | **Split-Digits** (`H=256`) | `0.4657±0.0078` (`T0=56.9%`, `Avg=76.3%`) | `0.4360±0.0072` (`T0=60.6%`, `Avg=77.9%`) | `0.4826±0.0168` (`T0=82.2%`, `Avg=73.9%`) |
 
-*Honest note: **`L2-10.0` is the best overall model on `UCI Concrete` (`0.2014`, beating `p1.2-bio(R+T)_act` `0.2333`, `EWC-1000` `0.2379`, and `SI-1.0` `0.2420`)**, while all `L2-anchor` arms trail `BTHN_proto_2.0` (`0.3657`), `BTHN_real_v3` (`0.3835`), and `uni_slow` (`0.4014`, `Avg=88.7%`) on `Split-Digits`.*
+*Honest note: **`L2-10.0` is the best overall model on `UCI Concrete` (`0.2014`, beating `p1.2-bio(R+T)_act` `0.2343`, `EWC-1000` `0.2379`, and `SI-1.0` `0.2420`)**, while all `L2-anchor` arms trail `BTHN_proto_2.0` (`0.3657`), `BTHN_real_v3` (`0.3710`), and `uni_slow` (`0.4662`, `Avg=77.4%`) on `Split-Digits`.*
 
 ### 6B. Genuinely Overlapping Inputs with Conflicting Targets (Skeleton §4.4)
 
@@ -310,11 +310,12 @@ Both tasks draw from the **exact same 2D support** `x ~ Uniform([0.3, 1.3]^2)` (
 | `BTHN_final_bench.ipynb` | Executed | Colab 5-seed `p2.0` Actual vs Permuted 3D synthetic suite, same-architecture `EWC`/`SI`, and `Split-MNIST`. |
 | `BTHN_audit4_closure.ipynb` | Executed (Cells 1–5) | `L2-anchor` (`lam=0.1/1/10`), overlapping-input conflict test, MLP `lr` sweep, and per-seed raw rows for `final_bench` `EWC`/`SI`; Cell 6 is a Colab-ready dumper (`RUN_HEAVY_PER_SEED=False`) containing only the `p2.0` (`Actual 3D` & `Permuted 3D`) per-seed raw-row branches; the dumper containing both the `BTHN101` (9-task suite + `T4` streaming `ep=1,3,10,25`) and `p2.0` branches is `BTHN_audit4_benchmarked.ipynb` Cell 6. |
 | `BTHN_audit4_benchmarked.ipynb` | Executed (Cells 1–2, 6) | Colab run with `RUN_HEAVY_PER_SEED=True`: Cell 6 executed cleanly (`BTHN101` `3136.4s` on `final_bench` gen + `p2.0` `1391.4s`, 18/18 exact match to §3); Cells 3–5 have no stored outputs in this upload — pair alongside `BTHN_audit4_closure.ipynb` for executed Cells 2–5. |
+| `BTHN_seed_closure.ipynb` | Executed | 5-seed closure of the real-stream `BTHN_real_v3` / `uni_slow` rows: re-runs `101-bio(R+T)`, `p1.2-bio(R+T)_act`, `p1.2-bio(R+T)_prm`, and `uni_slow` on Concrete, Diabetes, and Split-Digits at `seeds=[0..4]` with per-seed raw rows printed; overlapping seeds match `BTHN_real_cl_suite.ipynb` stored outputs to the digit. |
 
 ## Honest Limitations & Still-Open Audit Items
 
 - **3D geometry parity at scale:** `BTHN_proto_1.2` wins 7/8 + 1 tie at 2 seeds, but `BTHN_proto_2.0` `Actual 3D` and `Permuted 3D` are at parity across the 5-seed synthetic suite in `BTHN_final_bench.ipynb` (4 wins / 4 losses / 1 tie).
-- **No single unified winner yet:** `BTHN_proto_2.0` beats same-architecture `EWC`/`SI` on 8/9 synthetic tasks + `Split-Digits` MAE, `BTHN_real_v3` leads `Concrete` and `Split-Digits T0Acc`, and `uni_slow` leads `Split-Digits AvgAcc` (`88.7%`) and drift (`0.1288`).
+- **No single unified winner yet:** `BTHN_proto_2.0` beats same-architecture `EWC`/`SI` on 8/9 synthetic tasks + `Split-Digits` MAE, `BTHN_real_v3` leads `Concrete`, `Split-Digits T0Acc` (`86.7%`) and `AvgAcc` (`86.1%`), and `101-bio(R+T)` leads `Split-Digits` drift (`0.1258`).
 - **High-D raw pixels (`Split-MNIST`, 784D):** `BTHN_proto_2.0` preserves Task 0 best (`51.4%` vs `39.2% / 35.8%`) with lower drift (`0.8004` vs `1.0660 / 1.1540`), but trails `EWC-MLP` / `SI-MLP` on `Final MAE` and `Avg Acc` with higher seed variance (`±0.1366`).
-- **Global linear trends (`Diabetes`):** `Online-EWC-MLP` (`0.2477`), `Xavier-MLP` (`0.2498`), and `SI-MLP` (`0.2527`) remain ahead of all BTHN variants (`0.2844–0.2960`).
+- **Global linear trends (`Diabetes`):** `Online-EWC-MLP` (`0.2477`), `Xavier-MLP` (`0.2498`), and `SI-MLP` (`0.2527`) remain ahead of all BTHN variants (`0.2857–0.2939`).
 - **Still open for a future paper revision:** optional per-seed raw-row dumps for the **original §1 `BTHN101_benchmarked.ipynb` Cell 7 generator** (`max_hidden=24/28`) and `p2.0`'s `T4` streaming (`ep=1,3,10,25`) rows. **Closed:** `p2.0` 9-task synthetic per-seed raw rows (**18/18 exact 4-decimal match** in `BTHN_audit4_benchmarked.ipynb` Cell 6); `L2-anchor` baseline, overlapping-input conflicting-target test, MLP `lr` sweep (`0.005/0.01/0.02`), and `EWC`/`SI` synthetic per-seed raw rows (`BTHN_audit4_closure.ipynb` Cells 2–5).
