@@ -147,7 +147,7 @@ All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stor
 > - **Full-dataset min-max scaling:** `load_concrete()` and `load_diabetes()` compute min-max bounds over the full dataset (including test rows) prior to the per-task 80/20 split (`rng=42`). Affects all models identically.
 > - **`DumbCos-Tonic` `cos_thresh`:** hand-set per dataset (`0.90` Concrete, `0.90` Diabetes, `0.88` Split-Digits).
 > - **`Split-MNIST` subsetting:** deterministic first-400-train / first-100-test samples per digit pair (no shuffle).
-> - **Kept biological upgrades:** `R` (basal/apical compartmentalization; [Magee \& Grienberger 2020](https://www.google.com/search?q=https%3A%2F%2Fpubmed.ncbi.nlm.nih.gov%2F32075520%2F), `fan_scale = 1 / sqrt(max(1, n_enc / 12))`), `T` (`max_hidden = 48` / `64`), `A` (astrocytic convergence-gated consolidation; Perea et al. 2009; Adamsky et al. 2018; Smirnova et al. 2023), and `uni_slow` (`STO_tree` readout `soma_max=2000.0` + `R` + `stiff += 0.0005`, fully defined in `BTHN_real_cl_suite.ipynb` Cell 3).
+> - **Kept biological upgrades:** `R` (basal/apical compartmentalization; [Magee \& Grienberger 2020](https://pubmed.ncbi.nlm.nih.gov/32075520/), `fan_scale = 1 / sqrt(max(1, n_enc / 12))`), `T` (`max_hidden = 48` / `64`), `A` (astrocytic convergence-gated consolidation; Perea et al. 2009; Adamsky et al. 2018; Smirnova et al. 2023), and `uni_slow` (`STO_tree` readout `soma_max=2000.0` + `R` + `stiff += 0.0005`, fully defined in `BTHN_real_cl_suite.ipynb` Cell 3).
 
 ### UCI Concrete (`1,030×8`, 3 curing-age tasks, `ep=20`)
 
@@ -289,10 +289,10 @@ Both tasks draw from the **exact same 2D support** `x ~ Uniform([0.3, 1.3]^2)` (
 
 ## Related Work
 
-- **CLP-SNN** ([arXiv:2511.01553v3](https://www.google.com/search?q=https%3A%2F%2Farxiv.org%2Fhtml%2F2511.01553v3), Oct 2026) — Flat prototype spiking *classifier* on pretrained EfficientNet-B0 features; BTHN learns *from scratch* in pure NumPy with dendritic `RolePNN` consolidation and no backbone.
-- **NORACL** ([arXiv:2604.27031](https://www.google.com/search?q=https%3A%2F%2Farxiv.org%2Fabs%2F2604.27031), Jul 2026) — Growing continual learning using backprop MLPs and Fisher/EWC consolidation; BTHN uses strictly local updates without backprop or Fisher matrices.
-- **Scardecchia & Zecchina** ([arXiv:2612.30184](https://www.google.com/search?q=https%3A%2F%2Farxiv.org%2Fhtml%2F2612.30184), Dec 18, 2026) — *Dendritic gating and persistent activity enable effective local learning in model recurrent networks*; fixed-topology RNNs rather than clock-free growing continual learners.
-- **Neuroscience foundations:** [Magee \& Grienberger (2020)](https://www.google.com/search?q=https%3A%2F%2Fpubmed.ncbi.nlm.nih.gov%2F32075520%2F), Perea et al. (2009) / Adamsky et al. (2018) / Smirnova et al. (2023) (astrocytic modulation & organoid learning), [Carandini \& Heeger (2012)](https://www.google.com/search?q=https%3A%2F%2Fpubmed.ncbi.nlm.nih.gov%2F22108672%2F), Yassa & Stark (2011), and [Aimone, Deng \& Gage (2011)](https://www.google.com/search?q=https%3A%2F%2Fpmc.ncbi.nlm.nih.gov%2Farticles%2FPMC3240575%2F).
+- **CLP-SNN** ([arXiv:2511.01553v3](https://arxiv.org/html/2511.01553v3), Oct 2026) — Flat prototype spiking *classifier* on pretrained EfficientNet-B0 features; BTHN learns *from scratch* in pure NumPy with dendritic `RolePNN` consolidation and no backbone.
+- **NORACL** ([arXiv:2604.27031](https://arxiv.org/abs/2604.27031), Jul 2026) — Growing continual learning using backprop MLPs and Fisher/EWC consolidation; BTHN uses strictly local updates without backprop or Fisher matrices.
+- **Scardecchia & Zecchina** ([arXiv:2612.30184](https://arxiv.org/html/2612.30184), Dec 18, 2026) — *Dendritic gating and persistent activity enable effective local learning in model recurrent networks*; fixed-topology RNNs rather than clock-free growing continual learners.
+- **Neuroscience foundations:** [Magee \& Grienberger (2020)](https://pubmed.ncbi.nlm.nih.gov/32075520/), Perea et al. (2009) / Adamsky et al. (2018) / Smirnova et al. (2023) (astrocytic modulation & organoid learning), [Carandini \& Heeger (2012)](https://pubmed.ncbi.nlm.nih.gov/22108672/), Yassa & Stark (2011), and [Aimone, Deng \& Gage (2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3240575/).
 - **Classical CL & growth:** EWC (Kirkpatrick et al., 2017), Online-EWC (Schwarz et al., 2018), Synaptic Intelligence (Zenke et al., 2017), Triesch (2005), and GWR/ART.
 
 ## Repository File Index & Reproducibility
