@@ -16,7 +16,7 @@ A pure-NumPy, clock-free, strictly local learning architecture (`STO_tree` + `ST
 ## Overview & Design Philosophy
 
 - **Pure NumPy:** runs on Colab and mobile Python (iPhone Juno) with no GPU, autograd, `sklearn`, or PyTorch (`matplotlib` only for optional 3D visualization cells).
-- **Quick start:** `pip install numpy` (only external dependency), then run `BTHN_real_cl_suite.ipynb` for a ~3.8-minute real-stream reproduction (total runtime `227.4s`).
+- **Quick start:** `pip install numpy` (only external dependency), then run `BTHN_real_cl_suite.ipynb` for the real-stream reproduction.
 - **Strictly local learning:** weight updates depend only on presynaptic activity, postsynaptic state, local error signals, and per-branch/per-soma stiffness.
 - **Zero backpropagation, replay buffers, global step clocks, or Adam:** consolidation, plasticity gating, and neurogenesis are driven by decaying local EMAs (`calm_ema`, `shortage_ema`, `mismatch_ema`, `err_ema`, `neuro_refractory`).
 - **Honest baselines:** evaluated against `DumbCos-Tonic`, replay-free `Xavier-MLP`, and *task-boundary-aware* **same-architecture `Online-EWC-MLP` / `SI-MLP`** (`H=160` on synthetic tasks, `H=200/220/256` on real streams, fan-in init `sqrt(1/n_in)`, `lr=0.01`, `±0.5` gradient clip; explicit `end_task` boundary calls).
@@ -119,7 +119,7 @@ Executed on Google Colab (execution counts `1–6, 8`, zero errors, zero truncat
 
 `BTHN_proto_2.0` fails at `ep=1` (0 spawns), then **converges completely by `ep=3`** (`Ov=0.0`, `Sk=+0.2719`, `Dr=0.0016`) on this suite (note: different generator amplitudes and seed count than `BTHN101`'s `ep=25` sweep).
 
-**Per-seed reconciliation (`BTHN_audit4_benchmarked.ipynb` Cell 6, `RUN_HEAVY_PER_SEED = True`):** All **18/18** `BTHN_proto_2.0` (`Actual 3D` & `Permuted 3D`) 9-task synthetic rows above are verified verbatim to **4 decimal places** with per-seed raw rows (`1391.4s`, zero errors, zero truncation).
+**Per-seed reconciliation (`BTHN_audit4_benchmarked.ipynb` `# CELL 6`, `RUN_HEAVY_PER_SEED = True`, plus `BTHN_appendix_dumps.ipynb` Part A `exec=4` / Part B `# CELL 3`, `exec=9`):** All **18/18** `BTHN_proto_2.0` (`Actual 3D` & `Permuted 3D`) 9-task synthetic rows above are verified verbatim to **4 decimal places** with per-seed raw rows (`1391.4s`, zero errors, zero truncation); `BTHN_appendix_dumps.ipynb` archives Part A's heavy 9-task re-run alongside Part B's `T4` streaming (`ep=1,3,10,25`) per-seed rows.
 
 ### Apples-to-Apples `BTHN101` vs `BTHN_proto_2.0` on the `final_bench` Generator (`BTHN_audit4_benchmarked.ipynb` Cell 6)
 
