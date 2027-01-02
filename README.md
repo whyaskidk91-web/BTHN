@@ -141,7 +141,7 @@ Executed on Google Colab (execution counts `1–6, 8`, zero errors, zero truncat
 
 ## 4. Real Continual Streams (`BTHN_real_cl_suite.ipynb` Executed + `Split-MNIST`)
 
-All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stored outputs in `BTHN_real_cl_suite.ipynb`** (runtime `227.4s`, **per-seed raw rows printed** alongside `mean±std`). The `BTHN_real_v3` and `uni_slow` rows were subsequently re-run at the full **5 seeds (`0–4`)** in **`BTHN_seed_closure.ipynb`** (executed, per-seed raw rows printed); the overlapping seeds (`0–2`, resp. `0–1` for `uni_slow`) reproduce the `BTHN_real_cl_suite.ipynb` stored outputs **to the digit**, and the tables below report the 5-seed aggregates for those rows.
+All Concrete, Diabetes, and Split-Digits numbers below come **verbatim from stored outputs in `BTHN_real_cl_suite.ipynb`** (**per-seed raw rows printed** alongside `mean±std`). The `BTHN_real_v3` and `uni_slow` rows were subsequently re-run at the full **5 seeds (`0–4`)** in **`BTHN_seed_closure.ipynb`** (executed, per-seed raw rows printed); the overlapping seeds (`0–2`, resp. `0–1` for `uni_slow`) reproduce the `BTHN_real_cl_suite.ipynb` stored outputs **to the digit**, and the tables below report the 5-seed aggregates for those rows.
 
 > **Real-stream disclosures:**
 > - **Full-dataset min-max scaling:** `load_concrete()` and `load_diabetes()` compute min-max bounds over the full dataset (including test rows) prior to the per-task 80/20 split (`rng=42`). Affects all models identically.
